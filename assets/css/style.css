@@ -1,0 +1,609 @@
+/* =====================================================================
+   ระบบตรวจคะแนนรายบุคคล — Stylesheet
+   ===================================================================== */
+
+:root{
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --border:#e4e9f2;
+  --text:#1b2437;
+  --muted:#697386;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --primary-soft:#e8f0ff;
+  --success:#16a34a;
+  --success-soft:#e7f8ee;
+  --warning:#d97706;
+  --warning-soft:#fef4e6;
+  --danger:#dc2626;
+  --danger-soft:#fdeceb;
+  --info:#0891b2;
+  --info-soft:#e4f6fa;
+  --purple:#7c3aed;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --sidebar-w:264px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'IBM Plex Sans Thai','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35}
+p{margin:0 0 .6em}
+svg{width:20px;height:20px;flex:none}
+
+/* ---------------------------------------------------------- layout */
+.app{display:flex;min-height:100vh}
+.app-plain{display:block}
+
+.sidebar{
+  width:var(--sidebar-w);flex:none;background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40;
+}
+.brand{display:flex;gap:12px;align-items:center;padding:20px 18px;border-bottom:1px solid var(--border)}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,var(--primary),#4f46e5);
+  color:#fff;font-weight:700;display:grid;place-items:center;letter-spacing:.5px;
+}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-text strong{font-size:16px}
+.brand-text span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.nav{padding:14px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1}
+.nav-link{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--radius-sm);
+  color:#475069;font-weight:500;font-size:14.5px;transition:.15s;
+}
+.nav-link:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+.nav-link.is-active{background:var(--primary-soft);color:var(--primary-dark);font-weight:600}
+.nav-link svg{width:19px;height:19px}
+/* ชื่อเมนูยาว (เช่น “นโยบายความเป็นส่วนตัว”) ต้องขึ้นบรรทัดใหม่ได้ ไม่ล้นแถบข้าง */
+.nav-link span{min-width:0;overflow-wrap:anywhere}
+
+.sidebar-foot{padding:14px 12px;border-top:1px solid var(--border)}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-dark);font-weight:700;
+}
+.who-text{min-width:0;display:flex;flex-direction:column}
+.who-text strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who-text span{font-size:12px;color:var(--muted)}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:16px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:30;
+}
+.topbar-title{flex:1 1 260px;min-width:0}
+.topbar-title h1{font-size:20px}
+.topbar-title p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+/* ปุ่มที่ต้องอยู่ในฟอร์ม (เช่น ปุ่มสั่งประเมิน) — ให้ฟอร์มโปร่งใสในเชิงการจัดวาง
+   ไม่งั้นบนมือถือปุ่มในฟอร์มจะไม่ยืดเท่าปุ่มลิงก์ที่อยู่ข้าง ๆ */
+.topbar-actions form{display:flex;gap:8px;margin:0}
+.content{padding:24px 26px;flex:1;width:100%;max-width:1400px}
+.foot{
+  padding:16px 26px;color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-top:1px solid var(--border);
+}
+
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:0;cursor:pointer;padding:8px}
+.hamburger span{width:20px;height:2px;background:var(--text);border-radius:2px}
+.scrim{display:none}
+
+/* ---------------------------------------------------------- cards */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);margin-bottom:20px;overflow:hidden;
+}
+.card-head{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.card-head h2{font-size:16px;flex:1;min-width:150px}
+.card-head .sub{font-size:13px;color:var(--muted);font-weight:400;display:block;margin-top:2px}
+.card-body{padding:20px}
+.card-body.tight{padding:0}
+
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-auto{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+/* ---------------------------------------------------------- stats */
+.stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow-sm);
+}
+.stat-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.stat-ico svg{width:22px;height:22px}
+.stat .v{font-size:26px;font-weight:700;line-height:1.2}
+.stat .l{font-size:13px;color:var(--muted)}
+.ic-blue{background:var(--primary-soft);color:var(--primary)}
+.ic-green{background:var(--success-soft);color:var(--success)}
+.ic-orange{background:var(--warning-soft);color:var(--warning)}
+.ic-red{background:var(--danger-soft);color:var(--danger)}
+.ic-purple{background:#f1e9fe;color:var(--purple)}
+.ic-cyan{background:var(--info-soft);color:var(--info)}
+
+/* ---------------------------------------------------------- tables */
+.table-wrap{overflow-x:auto}
+/* ไม่ตั้ง min-width ตายตัว — ปล่อยให้ตารางกว้างตามเนื้อหาจริง
+   (เคยตั้งไว้ 560px แล้วการ์ดแคบ ๆ อย่างสองการ์ดในหน้าภาพรวม ซึ่งกว้างแค่ ~420px
+    เกิดแถบเลื่อนแนวนอนโดยไม่จำเป็น 139px ทั้งที่เนื้อหาพอดีอยู่แล้ว)
+   หน้าที่กันการบีบข้อความคือ white-space:nowrap ด้านล่างนี้ */
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th,table.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+/* ข้อมูลในตารางอยู่บรรทัดเดียว ถ้ากว้างเกินก็เลื่อนดูแนวนอนใน .table-wrap
+   (เดิมชื่อยาว ๆ ถูกบีบจนแตก 3-4 บรรทัด แถวสูงไม่เท่ากันทั้งตาราง)
+   ช่องที่ตั้งใจให้ข้อความยาวขึ้นบรรทัดใหม่ ให้ใส่ class="cell-wrap" */
+table.tbl th,table.tbl td{white-space:nowrap}
+table.tbl td.cell-wrap{white-space:normal;min-width:230px}
+table.tbl thead th{
+  background:var(--surface-2);font-size:13px;color:var(--muted);font-weight:600;
+  white-space:nowrap;
+}
+
+/* คอลัมน์ปุ่มท้ายแถว — กว้างเท่าที่จำเป็น และห้ามปุ่มตกบรรทัด
+   (เดิมปุ่ม “ลบ” ตกลงไปบรรทัดที่สอง ทำให้ทุกแถวสูง 100px และขอบขวารุ่งริ่ง) */
+table.tbl .col-act{width:1%;white-space:nowrap}
+table.tbl td.col-act .btn-group{flex-wrap:nowrap;justify-content:flex-end}
+/* ตรึงคอลัมน์ปุ่มไว้ขอบขวา เมื่อตารางกว้างเกินจอจะได้ยังกดปุ่มได้โดยไม่ต้องเลื่อนไปสุด */
+table.tbl .col-act{position:sticky;right:0;background:var(--surface)}
+table.tbl thead .col-act{background:var(--surface-2)}
+table.tbl tbody tr:hover .col-act{background:#fafbfe}
+.table-wrap.is-scrolled table.tbl .col-act{box-shadow:-10px 0 10px -10px rgba(16,24,40,.28)}
+table.tbl tbody tr:hover{background:#fafbfe}
+table.tbl tbody tr:last-child td{border-bottom:0}
+.t-center{text-align:center!important}
+.t-right{text-align:right!important}
+.t-nowrap{white-space:nowrap}
+.t-muted{color:var(--muted)}
+.t-small{font-size:13px}
+.t-strong{font-weight:600}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;font-size:16px;color:var(--text);margin-bottom:4px}
+
+/* ---------------------------------------------------------- badges */
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;
+  font-weight:600;white-space:nowrap;line-height:1.6;
+}
+.badge-success{background:var(--success-soft);color:var(--success)}
+.badge-warning{background:var(--warning-soft);color:var(--warning)}
+.badge-danger{background:var(--danger-soft);color:var(--danger)}
+.badge-info{background:var(--info-soft);color:var(--info)}
+.badge-muted{background:#eef1f6;color:var(--muted)}
+.badge-primary{background:var(--primary-soft);color:var(--primary-dark)}
+
+/* ---------------------------------------------------------- buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 16px;border-radius:var(--radius-sm);border:1px solid transparent;
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.btn:hover{text-decoration:none}
+/* ผู้ที่ใช้แป้นพิมพ์ต้องมองเห็นว่าโฟกัสอยู่ที่ปุ่มไหน (เดิมช่องกรอกมีขอบเรือง แต่ปุ่มไม่มี) */
+.btn:focus-visible,.nav-link:focus-visible,.tabs a:focus-visible{
+  outline:2px solid var(--primary);outline-offset:2px;text-decoration:none;
+}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-light{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-light:hover{background:var(--surface-2)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{filter:brightness(.94)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border-color:#f8d4d2}
+.btn-danger:hover{background:#fbdedc}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+.btn-block{width:100%}
+.btn-sm{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------------------------------------------------------- forms */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.input,select.input,textarea.input{
+  width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  font:inherit;font-size:14.5px;background:var(--surface);color:var(--text);transition:.15s;
+}
+.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.input:disabled{background:var(--surface-2);color:var(--muted)}
+textarea.input{resize:vertical;min-height:90px}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23697386' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.form-row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters .field{margin-bottom:0;min-width:160px}
+/* ในหัวการ์ด ถ้าที่ไม่พอให้ตัวกรองลงไปอยู่บรรทัดของตัวเองเต็มความกว้าง
+   ดีกว่าปล่อยให้ปุ่ม “ค้นหา” ตกลงไปอยู่คนเดียวใต้ช่องค้นหา */
+.card-head .filters{flex:1 1 320px;justify-content:flex-end}
+
+/* ช่องเลือกไฟล์ — ปุ่มของเบราว์เซอร์เองหน้าตาไม่เข้ากับฟอร์มที่เหลือ */
+input[type=file].input{padding:7px 10px;cursor:pointer;line-height:1.9}
+input[type=file].input::file-selector-button{
+  font:inherit;font-size:13.5px;font-weight:600;margin-right:12px;cursor:pointer;
+  padding:6px 13px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+}
+input[type=file].input::file-selector-button:hover{background:#eef1f6}
+
+/* ---------------------------------------------------------- alerts */
+.alert{
+  padding:13px 16px;border-radius:var(--radius-sm);margin-bottom:18px;
+  font-size:14.5px;border:1px solid transparent;
+}
+.alert-success{background:var(--success-soft);color:#14622f;border-color:#c6ecd5}
+.alert-danger,.alert-error{background:var(--danger-soft);color:#8f1d1a;border-color:#f7cdcb}
+.alert-warning{background:var(--warning-soft);color:#8a5108;border-color:#f6dfb8}
+.alert-info{background:var(--info-soft);color:#0b5a6b;border-color:#c5e8f0}
+.alert code{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.08);
+  padding:1px 6px;border-radius:5px;font-size:13px}
+/* หลายข้อความในกล่องเดียว — ดีกว่าซ้อนกล่องสีเดียวกันหลายใบติดกัน */
+.alert-list{margin:6px 0 0;padding-left:20px}
+.alert-list li{margin-bottom:2px}
+.alert-list li:last-child{margin-bottom:0}
+
+/* ---------------------------------------------------------- progress */
+.bar{height:8px;border-radius:999px;background:#eceff5;overflow:hidden;min-width:90px}
+.bar > i{display:block;height:100%;border-radius:999px;background:var(--primary)}
+.bar .good{background:var(--success)}
+.bar .mid{background:var(--warning)}
+.bar .low{background:var(--danger)}
+.bar .risk-high{background:var(--danger)}
+.bar .risk-medium{background:var(--warning)}
+.bar .risk-low{background:var(--success)}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-row .pct{font-size:13px;color:var(--muted);min-width:46px;text-align:right}
+
+/* ---------------------------------------------------------- login */
+.auth-wrap{
+  min-height:100vh;display:grid;place-items:center;padding:28px;
+  background:linear-gradient(140deg,#eaf1ff 0%,#f4f6fb 45%,#eefbf4 100%);
+}
+.auth-card{
+  width:100%;max-width:440px;background:var(--surface);border-radius:20px;
+  box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;
+}
+.auth-head{padding:30px 30px 18px;text-align:center}
+.auth-head .brand-mark{width:56px;height:56px;border-radius:16px;margin:0 auto 14px;font-size:20px}
+.auth-head h1{font-size:21px;margin-bottom:4px}
+.auth-head p{color:var(--muted);font-size:14px;margin:0}
+.auth-body{padding:8px 30px 26px}
+.auth-foot{padding:16px 30px;background:var(--surface-2);border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+.auth-legal{
+  margin:0;padding:14px 22px 18px;text-align:center;
+  font-size:12.5px;color:var(--muted);line-height:1.7;
+}
+.tabs{display:flex;gap:6px;background:var(--surface-2);padding:5px;border-radius:12px;margin:0 30px 20px}
+.tabs a{
+  flex:1;text-align:center;padding:9px;border-radius:9px;font-weight:600;font-size:14px;
+  color:var(--muted);transition:.15s;
+}
+.tabs a:hover{text-decoration:none;color:var(--text)}
+.tabs a.is-active{background:var(--surface);color:var(--primary-dark);box-shadow:var(--shadow-sm)}
+.demo-box{font-size:12.5px;line-height:1.8}
+.demo-box code{background:#eef1f6;padding:1px 6px;border-radius:5px;font-size:12px}
+
+/* landing */
+.landing{min-height:100vh;display:grid;place-items:center;padding:30px;
+  background:linear-gradient(140deg,#eaf1ff,#f4f6fb 50%,#eefbf4)}
+.landing-inner{max-width:820px;width:100%;text-align:center}
+.landing h1{font-size:32px;margin-bottom:10px}
+.landing p.lead{color:var(--muted);font-size:16px;margin-bottom:30px}
+.role-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.role-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px 24px;
+  box-shadow:var(--shadow-sm);transition:.18s;display:block;color:inherit;
+}
+.role-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);text-decoration:none}
+.role-card .stat-ico{margin:0 auto 14px;width:52px;height:52px}
+.role-card h3{font-size:18px;margin-bottom:6px}
+.role-card p{color:var(--muted);font-size:14px;margin:0}
+
+/* ---------------------------------------------------------- misc */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.section-title{font-size:15px;font-weight:700;margin:0 0 12px}
+.divider{height:1px;background:var(--border);margin:20px 0}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:14.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.score-input{width:82px;text-align:center;padding:7px 8px}
+.note-input{min-width:150px;padding:7px 10px;font-size:13.5px}
+.subject-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.canvas-box{position:relative;height:280px}
+
+/* ---------------------------------------------------------- print */
+.print-only{display:none}
+@media print{
+  .sidebar,.topbar,.foot,.no-print,.hamburger{display:none!important}
+  .print-only{display:block}
+  body{background:#fff;font-size:12.5px}
+  .app{display:block}
+  .content{padding:0;max-width:100%}
+  .card{border:0;box-shadow:none;margin-bottom:14px}
+  .card-head{padding:0 0 8px}
+  .card-body{padding:0}
+  table.tbl th,table.tbl td{padding:6px 8px;border-bottom:1px solid #d5d9e2}
+  table.tbl thead th{background:#f1f3f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .badge{border:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* บนกระดาษไม่มีการเลื่อนแนวนอน ตารางที่กว้างเกินหน้าจะถูกตัดหายไปเลย
+     จึงต้องยกเลิกกฎของหน้าจอ: ให้ข้อความขึ้นบรรทัดใหม่ได้ และไม่ตรึงคอลัมน์ปุ่ม
+     (ตารางคะแนนทั้งห้องที่มีงานหลายชิ้นเคยกว้างเกิน A4 เพราะกฎ nowrap ของหน้าจอ) */
+  .table-wrap{overflow:visible!important}
+  table.tbl{min-width:0!important;table-layout:auto}
+  table.tbl th,table.tbl td{white-space:normal!important}
+  table.tbl .col-act{position:static!important;width:auto;box-shadow:none!important;background:transparent!important}
+  .no-print,.col-act{display:none!important}   /* คอลัมน์ปุ่มไม่มีประโยชน์บนกระดาษ */
+
+  @page{size:A4;margin:14mm}
+}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width:1100px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .sidebar{
+    position:fixed;left:0;top:0;transform:translateX(-100%);
+    transition:transform .22s ease;box-shadow:var(--shadow);
+  }
+  .sidebar.is-open{transform:translateX(0)}
+  .hamburger{display:flex}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(15,23,42,.42);opacity:0;
+    pointer-events:none;transition:.2s;z-index:35}
+  .scrim.is-open{opacity:1;pointer-events:auto}
+  .content{padding:18px 16px}
+  .topbar{padding:13px 16px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-top:8px}
+}
+
+/* จอแคบ (มือถือ) — แถบบนต้องขึ้นบรรทัดใหม่ ไม่ใช่บีบชื่อหน้าจนเหลือความกว้างศูนย์
+   แล้วปุ่มไปทับข้อความ (อาการเดิม: แถบบนสูง 342px และตัวหนังสือเรียงลงมาทีละคำ) */
+@media (max-width:700px){
+  .topbar{align-items:flex-start;row-gap:12px}
+  .topbar-title{flex:1 1 calc(100% - 52px);min-width:0}
+  .topbar-actions{flex:1 1 100%;gap:8px}
+  .topbar-actions .btn{flex:1 1 auto;justify-content:center}
+  .topbar-actions form{flex:1 1 auto}
+  .topbar-actions form .btn{width:100%}
+  .card-head .filters{flex:1 1 100%;justify-content:flex-start}
+  .card-head .filters .input{flex:1 1 140px;max-width:none!important}
+}
+
+/* จอมือถือจริง — เลิกตรึงคอลัมน์ปุ่ม
+   บนจอ 375px ปุ่มสามตัวกินพื้นที่ไปครึ่งจอจนอ่านชื่อนักเรียนไม่ออก
+   บนมือถือคนใช้ "อ่าน" เป็นหลัก ให้เลื่อนไปกดปุ่มเองดีกว่า
+   (จอแท็บเล็ตขึ้นไปยังตรึงไว้ เพราะมีที่พอ) */
+@media (max-width:560px){
+  table.tbl .col-act{position:static;box-shadow:none!important}
+  .table-wrap.is-scrolled table.tbl .col-act{box-shadow:none!important}
+}
+
+/* ---------------------------------------------------------- AI Coach */
+/* ใช้ไล่สีชุดเดียวกับตราสัญลักษณ์ (.brand-mark) — เดิมเป็นน้ำเงิน→ม่วงคนละชุดกับทั้งระบบ
+   ทำให้หน้า AI ดูเหมือนหลุดมาจากเว็บอื่น */
+.ai-coach-hero{
+  display:flex;align-items:center;gap:18px;margin-bottom:20px;padding:22px 24px;
+  border-radius:var(--radius);color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,var(--primary),#4f46e5);box-shadow:var(--shadow);
+}
+.ai-coach-mark{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.16)}
+.ai-coach-mark svg{width:28px;height:28px}
+.ai-coach-copy{flex:1 1 260px;min-width:0}
+.ai-kicker{font-size:11px;letter-spacing:.08em;opacity:.78}
+.ai-coach-copy h2{font-size:22px;margin:3px 0}
+.ai-coach-copy p{margin:0;opacity:.9}
+.ai-probability{flex:none;text-align:right;min-width:160px}
+.ai-probability>span{display:block;font-size:34px;font-weight:700;line-height:1.1}
+.ai-probability small{display:block;opacity:.78;margin:4px 0 8px;line-height:1.45}
+/* พื้นขาวให้อ่านออกบนแถบสี แต่คงสีตัวอักษรตามระดับความเสี่ยงเดิม
+   (ของเดิมบังคับเป็นสีม่วงทุกระดับ ทำให้ badge บอกระดับไม่ได้) */
+.ai-probability .badge{background:#fff}
+
+.coach-steps{display:flex;flex-direction:column;gap:15px}
+.coach-step{display:flex;gap:12px;align-items:flex-start}
+.coach-step>span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary-dark);font-weight:700}
+.coach-step strong{display:block}
+.coach-step p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+
+.factor-list{display:flex;flex-direction:column;gap:13px}
+.factor-row>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+/* ใช้เฉดรางเดียวกับ .bar ในหน้าอื่น จะได้ไม่มีแถบสองแบบในระบบเดียว */
+.factor-track{height:8px;background:#eceff5;border-radius:999px;overflow:hidden;margin-top:5px}
+.factor-track i{display:block;height:100%;border-radius:999px}
+.factor-increase{color:var(--danger)}.factor-decrease{color:var(--success)}.factor-neutral{color:var(--muted)}
+.factor-track .factor-increase{background:var(--danger)}.factor-track .factor-decrease{background:var(--success)}.factor-track .factor-neutral{background:var(--muted)}
+
+.what-if-form{max-width:680px}
+.what-if-form input[type=range]{width:100%;accent-color:var(--primary)}
+.what-if-result{
+  display:flex;align-items:center;justify-content:center;gap:24px;margin:22px 0;padding:20px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);
+}
+.what-if-result>div:not(.what-if-arrow):not(.what-if-delta){display:flex;flex-direction:column;align-items:center;gap:4px}
+.what-if-result strong{font-size:28px;line-height:1.25}
+.what-if-result small{color:var(--muted)}
+.what-if-arrow{font-size:26px;color:var(--muted);line-height:1}
+.what-if-delta{font-weight:700}
+.what-if-delta.is-down{color:var(--success)}
+.what-if-delta.is-up{color:var(--danger)}
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:680px}
+.scenario-grid a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.scenario-grid a:hover{border-color:var(--primary);text-decoration:none}
+.scenario-grid strong{color:var(--primary-dark)}
+
+@media (max-width:700px){
+  /* เดิมดันค่าทำนายด้วย margin-left:72px ให้ตรงใต้ไอคอน พอชื่อยาวขึ้นก็เพี้ยนทันที
+     เปลี่ยนเป็นให้ค่าทำนายกินเต็มบรรทัดของตัวเองแทน */
+  .ai-coach-hero{flex-wrap:wrap;align-items:flex-start;gap:14px;padding:18px}
+  .ai-coach-copy{flex:1 1 calc(100% - 68px)}
+  .ai-coach-copy h2{font-size:19px}
+  .ai-probability{flex:1 1 100%;text-align:left;min-width:0}
+  .ai-probability>span{font-size:30px}
+  .what-if-result{gap:12px 18px;flex-wrap:wrap}
+  .what-if-arrow{display:none}   /* ลูกศรแนวนอนไม่มีความหมายเมื่อกล่องตกบรรทัด */
+}
+
+/* ---------------------------------------------------------- กรวยการติดตาม */
+/* แต่ละขั้นเป็นแถบยาวเทียบกับขั้นแรกเสมอ จะได้เห็นว่าหล่นหายตรงไหน
+   ใช้รางเฉดเดียวกับ .bar เพื่อไม่ให้มีแถบความคืบหน้าหลายแบบในระบบเดียว */
+.funnel{display:flex;flex-direction:column;gap:16px}
+.funnel-step .funnel-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.funnel-step .funnel-head span{font-size:13.5px;color:var(--muted)}
+.funnel-track{height:12px;background:#eceff5;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.funnel-track i{display:block;height:100%;border-radius:999px;background:var(--primary);transition:width .3s}
+.funnel-step:first-child .funnel-track i{background:var(--primary-dark)}
+.funnel-step:last-child .funnel-track i{background:var(--success)}
+.funnel-step .hint{font-size:12.5px;color:var(--muted)}
+
+@media print{
+  .funnel-track{border:1px solid #d5d9e2}
+  .funnel-track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .funnel-step{break-inside:avoid}
+}
+
+/* กระดาษไม่พิมพ์สีพื้น แถบไล่สีจึงกลายเป็นตัวหนังสือขาวบนขาว = หายไปทั้งแถบ
+   (บทเรียนข้อ 9 ของรอบตรวจก่อน: เพิ่มกฎหน้าจอแล้วต้องเช็ก @media print เสมอ) */
+@media print{
+  .ai-coach-hero{background:none!important;color:#000;border:1px solid #d5d9e2;box-shadow:none;padding:12px}
+  .ai-coach-mark{display:none}
+  .ai-kicker,.ai-coach-copy p,.ai-probability small{opacity:1;color:#3d4759}
+  .ai-probability .badge{background:#fff!important}
+  .coach-step>span,.factor-track{border:1px solid #d5d9e2}
+  .coach-step>span,.factor-track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .what-if-form,.scenario-grid{display:none!important}  /* ตัวควบคุมไม่มีประโยชน์บนกระดาษ */
+  .what-if-result,.coach-step,.factor-row{break-inside:avoid}
+}
+
+/* ---------------------------------------------------------- pager */
+.pager{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 20px;border-top:1px solid var(--border);background:var(--surface-2);
+}
+.pager-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pager-links .btn{min-width:38px;justify-content:center}
+.pager-links [aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pager-gap{color:var(--muted);padding:0 2px}
+@media print{ .pager{display:none} }
+
+/* ---------------------------------------------------------- help page */
+:root{ --dgm:#c2cad8; }
+
+.help-lede{
+  font-size:15.5px;color:var(--muted);max-width:70ch;margin:0 0 4px;
+}
+.help-fig{margin:0;overflow-x:auto}
+.help-fig svg{display:block;width:100%;min-width:560px;height:auto;color:var(--text)}
+.help-cap{
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
+  font-size:13.5px;color:var(--muted);line-height:1.75;
+}
+.dgm-box{fill:var(--surface);stroke:var(--dgm);stroke-width:1.5}
+.dgm-box-key{fill:var(--primary-soft);stroke:var(--primary);stroke-width:2}
+.dgm-band{fill:var(--surface-2);stroke:none}
+.dgm-t{font-family:inherit;font-size:13px;fill:var(--text)}
+.dgm-t-sm{font-family:inherit;font-size:11.5px;fill:var(--muted)}
+.dgm-t-key{font-family:inherit;font-size:13px;fill:var(--primary-dark);font-weight:600}
+.dgm-t-no{font-family:inherit;font-size:12.5px;fill:var(--danger);font-weight:600}
+.dgm-n{font-family:inherit;font-size:11px;fill:var(--muted);font-weight:600}
+.dgm-line{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dgm-line-key{stroke:var(--primary);stroke-width:2;fill:none}
+.dgm-line-no{stroke:var(--danger);stroke-width:2;fill:none;stroke-dasharray:7 6}
+.dgm-dash{stroke:var(--dgm);stroke-width:1.5;fill:none;stroke-dasharray:6 5}
+
+.help-steps{margin:0;padding-left:22px}
+.help-steps li{margin-bottom:10px}
+.help-steps li:last-child{margin-bottom:0}
+.help-steps code, .help-inline-code{
+  background:var(--surface-2);border:1px solid var(--border);
+  padding:1px 7px;border-radius:5px;font-size:13px;
+}
+.help-tip{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 16px;border-radius:var(--radius-sm);
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:14px;margin-bottom:10px;
+}
+.help-tip:last-child{margin-bottom:0}
+.help-tip svg{width:18px;height:18px;color:var(--primary);margin-top:2px}
+.legend-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.legend-item{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);
+}
+.legend-item .badge{flex:none;margin-top:1px}
+.legend-item span{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ---------------------------------------------------------- privacy page */
+/* หัวหน้าเพจสำหรับกรณีเปิดดูโดยยังไม่ได้เข้าสู่ระบบ (ไม่มีแถบบนและแถบข้าง) */
+.plain-head{
+  max-width:900px;margin:0 auto 20px;padding:26px 0 0;
+}
+.plain-head h1{font-size:23px}
+.plain-head p{margin:4px 0 14px;color:var(--muted);font-size:14px}
+
+.app-plain .content{max-width:900px;margin:0 auto}
+.app-plain .foot{max-width:900px;margin:0 auto;width:100%}
+
+.privacy-list{margin:0;padding-left:22px}
+.privacy-list li{margin-bottom:9px;line-height:1.75}
+.privacy-list li:last-child{margin-bottom:0}
+.privacy-note{
+  margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border);
+  font-size:13.5px;color:var(--muted);line-height:1.75;
+}
+/* วางหมายเหตุติดกันสองย่อหน้า อย่าขีดเส้นคั่นซ้ำ (เดิมได้เส้นบาง ๆ สองเส้นชิดกัน) */
+.privacy-note + .privacy-note{margin-top:8px;padding-top:0;border-top:0}
+.privacy-meta{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.privacy-list code,.privacy-note code{
+  background:var(--surface-2);border:1px solid var(--border);
+  padding:1px 7px;border-radius:5px;font-size:13px;
+}
+/* ค่าที่โรงเรียนยังไม่ได้กรอกใน config.php */
+.pv-todo{
+  background:var(--warning-soft);color:var(--warning);
+  border:1px dashed var(--warning);border-radius:5px;
+  padding:0 6px;font-size:13.5px;font-weight:600;
+}
+@media print{ .plain-head .btn{display:none} }
+
+/* ---------------------------------------------------------- เครดิตผู้พัฒนา */
+/* คั่นด้วยจุดกลางเมื่ออยู่ต่อท้ายข้อความอื่น และตกบรรทัดใหม่ได้เองบนจอแคบ */
+.credit{white-space:nowrap}
+.credit::before{content:"·";margin:0 7px;opacity:.55}
+.credit a{color:var(--muted);font-weight:600}
+.credit a:hover{color:var(--primary)}
+.landing-foot{margin-top:28px;color:var(--muted);font-size:13.5px}
+@media (max-width:560px){
+  .credit{white-space:normal}
+  .credit::before{margin:0 5px}
+}

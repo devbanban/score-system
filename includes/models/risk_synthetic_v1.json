@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "feature_schema": "scorecheck-risk-features-v2",
+  "model_kind": "logistic_regression",
+  "data_source": "synthetic",
+  "usage": "demonstration_only",
+  "target": "missed_new_deadline_next_7d",
+  "horizon_days": 7,
+  "trained_at": "2026-09-08T23:50:24.793561+00:00",
+  "feature_names": [
+    "missing_rate",
+    "late_rate",
+    "overdue_missing_rate",
+    "due_soon_count",
+    "average_percent",
+    "score_missing",
+    "graded_fraction"
+  ],
+  "imputer": [
+    0.21428571428571427,
+    0.13333333333333333,
+    0.21428571428571427,
+    3.0,
+    67.5,
+    0.0,
+    0.4230769230769231
+  ],
+  "mean": [
+    0.25832033787786207,
+    0.14205960450789873,
+    0.25832033787786207,
+    2.998428571428571,
+    67.00509285714332,
+    0.11227142857142858,
+    0.3942688667099982
+  ],
+  "scale": [
+    0.20815420147088998,
+    0.087197920799453,
+    0.20815420147088998,
+    1.414445005459462,
+    10.462268529199813,
+    0.3157001027843814,
+    0.22576223748274496
+  ],
+  "coefficients": [
+    0.5000432579989922,
+    0.24568532541989424,
+    0.5000432579989922,
+    0.9005643402505945,
+    -0.09730780959637106,
+    -0.1591435556744901,
+    -0.29646859964383065
+  ],
+  "intercept": 0.17086783107478198,
+  "thresholds": {
+    "medium": 0.4,
+    "high": 0.75
+  },
+  "dataset": {
+    "rows": 100000,
+    "sha256": "7484fedc0964a59e7ba1724f7f431165eddd6afb6c26badcd51a876b3460adf1",
+    "seed": 20260908,
+    "splits": {
+      "train": 70000,
+      "validation": 15000,
+      "test": 15000
+    }
+  },
+  "validation": {
+    "n": 15000,
+    "positive_count": 7937,
+    "threshold": 0.4,
+    "accuracy": 0.7218666666666667,
+    "precision": 0.6957878315132605,
+    "recall": 0.8428877409600605,
+    "f1": 0.762306289881495,
+    "roc_auc": 0.8122894061440341,
+    "average_precision": 0.8328669824928782,
+    "brier_score": 0.17669643730071888,
+    "confusion_matrix": [
+      [
+        4138,
+        2925
+      ],
+      [
+        1247,
+        6690
+      ]
+    ]
+  },
+  "test": {
+    "n": 15000,
+    "positive_count": 7937,
+    "threshold": 0.4,
+    "accuracy": 0.7166666666666667,
+    "precision": 0.6909768983735626,
+    "recall": 0.8403678971903742,
+    "f1": 0.7583854462762933,
+    "roc_auc": 0.8136484378404614,
+    "average_precision": 0.8366107573814198,
+    "brier_score": 0.17615380144074533,
+    "confusion_matrix": [
+      [
+        4080,
+        2983
+      ],
+      [
+        1267,
+        6670
+      ]
+    ]
+  },
+  "training_ranges": {
+    "missing_rate": [
+      0.0,
+      0.9375
+    ],
+    "late_rate": [
+      0.0,
+      0.6470588235294118
+    ],
+    "overdue_missing_rate": [
+      0.0,
+      0.9375
+    ],
+    "due_soon_count": [
+      1.0,
+      5.0
+    ],
+    "average_percent": [
+      12.7,
+      100.0
+    ],
+    "score_missing": [
+      0.0,
+      1.0
+    ],
+    "graded_fraction": [
+      0.0,
+      0.9545454545454546
+    ]
+  },
+  "runtime": {
+    "python": "3.10.0",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2"
+  },
+  "model_version": "logreg-synthetic-v1-09edec30ca66"
+}
